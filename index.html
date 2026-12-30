@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>22,186 Ways to Say I Love You</title>
+<style>
+:root{--pink:#f34b91;--mint:#65d7b0;--bg:#050507;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 24%,#170b16 0,#08070b 42%,#030305 100%);color:#f7f2f6;font-family:Arial,Helvetica,sans-serif;min-height:100vh;overflow-x:hidden}
+.page{width:min(760px,94vw);margin:26px auto 34px}
+.poster{position:relative;min-height:690px;border:1px solid #29232b;border-radius:13px;background:#020204;overflow:hidden;box-shadow:0 0 45px #e83c7a12,inset 0 0 30px #fff04}
+.languages{position:absolute;z-index:2;top:14px;left:0;right:0;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:0 10px}
+.languages button{border:1px solid #302a34;background:#09090d;color:#d9d1da;border-radius:20px;padding:5px 10px;font-size:10px;cursor:pointer;transition:.2s}
+.languages button.active,.languages button:hover{background:#b92b6a;border-color:#b92b6a;color:white}
+#art{display:block;width:100%;height:510px;margin-top:38px}
+.quote{position:absolute;left:10px;right:10px;bottom:175px;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:1.55;color:#d9cbd5;text-shadow:0 2px 8px #000}
+.stats{position:absolute;left:18px;bottom:119px;display:flex;gap:22px;align-items:flex-end}
+.stat strong{display:block;font-size:21px;letter-spacing:-.5px}.stat span{font-size:8px;color:#aaa;letter-spacing:1px}
+.caption{text-align:center;margin:17px 0 26px;font-size:clamp(16px,3vw,22px);font-weight:700;letter-spacing:-.5px}
+.caption em{font-style:normal;color:var(--pink)}
+.terminal{border:1px solid #29232b;border-radius:8px;background:#050708;padding:14px 16px;color:#a9c7b9;font:11px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;box-shadow:0 10px 35px #0008}
+.termhead{display:flex;justify-content:space-between;color:#6ed8ad;margin-bottom:8px}
+.termline{color:#8b9c92}.termline b{color:#e779a8;font-weight:500}
+.sound{position:fixed;right:20px;bottom:18px;border:1px solid #51445a;background:#17121b;color:#eee;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:17px}
+.note{text-align:center;color:#777;font-size:11px;margin:12px 0}
+@media(max-width:520px){.poster{min-height:600px}#art{height:430px}.quote{bottom:155px;font-size:13px}.stats{bottom:100px}.page{margin-top:12px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="poster">
+    <nav class="languages" aria-label="Choose a language">
+      <button data-lang="English">English</button><button data-lang="Hindi">हिन्दी</button><button data-lang="Nepali">नेपाली</button><button data-lang="French">Français</button><button data-lang="Japanese">日本語</button>
+    </nav>
+    <canvas id="art" aria-label="An animated flower made from glowing particles"></canvas>
+    <div class="quote" id="quote">Love has no language,<br>yet every language knows how to express it.</div>
+    <div class="stats">
+      <div class="stat"><strong>22,186</strong><span>PHRASES FOUND</span></div>
+      <div class="stat"><strong>117</strong><span>LANGUAGES</span></div>
+    </div>
+  </section>
+  <h1 class="caption">22,186 ways to say <em id="phrase">“I love you”</em></h1>
+  <section class="terminal">
+    <div class="termhead"><span>~/rose $ npm run bloom</span><span>● running</span></div>
+    <div class="termline">- <b>underside</b> · petals · galaxy</div>
+    <div class="termline">- <b>orbit</b> · tiny particles</div>
+    <div class="termline">- <b>current phrase</b> · <span id="terminalPhrase">I love you</span></div>
+    <div class="termline">- <b>languages</b> · 117 languages · 1 rose</div>
+    <div class="termline">- <b>status</b> · blooming continuously<span class="cursor">_</span></div>
+  </section>
+  <p class="note">A little flower, carrying a thousand ways to say the same thing.</p>
+</main>
+<button class="sound" id="motion" title="Pause or play animation" aria-label="Pause animation">Ⅱ</button>
+<script>
+const canvas=document.getElementById('art'),ctx=canvas.getContext('2d');
+let w,h,particles=[],paused=false,tick=0;
+function resize(){const r=canvas.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);makeRose()}
+function makeRose(){
+ particles=[];const cx=w/2, top=h*.12, scale=Math.min(w/390,1.35);
+ // Petal cloud: layered, softly irregular elliptical rose petals.
+ for(let i=0;i<3900;i++){
+  const layer=Math.floor(Math.random()*5),a=Math.random()*Math.PI*2;
+  const rr=Math.sqrt(Math.random()),rx=(92+layer*10)*scale,ry=(47+layer*5)*scale;
+  const x=cx+Math.cos(a)*rr*rx+(Math.random()-.5)*10;
+  const y=top+74*scale+Math.sin(a)*rr*ry+(Math.random()-.5)*9;
+  const pink=Math.random();
+  particles.push({x,y,ox:x,oy:y,sz:.45+Math.random()*1.35,phase:Math.random()*6.28,speed:.3+Math.random()*.8,
+   color:pink>.18?`rgba(${205+Math.random()*50|0},${45+Math.random()*90|0},${105+Math.random()*105|0},${.45+Math.random()*.5})`:`rgba(255,190,210,.7)`});
+ }
+ // stem and leaves built from mint particles
+ const stemTop=top+125*scale, stemBottom=h*.78;
+ for(let i=0;i<1000;i++){
+  const f=Math.random(),y=stemTop+f*(stemBottom-stemTop),x=cx+Math.sin(f*5)*3+(Math.random()-.5)*8;
+  particles.push({x,y,ox:x,oy:y,sz:.45+Math.random()*1.1,phase:Math.random()*6.28,speed:.35+Math.random()*.7,color:`rgba(${55+Math.random()*45|0},${150+Math.random()*85|0},${125+Math.random()*80|0},.75)`,green:true});
+ }
+ for(const side of [-1,1]){
+  for(let i=0;i<470;i++){
+   const f=Math.random(),u=Math.random(),baseY=h*(side===-1?.58:.68);
+   const x=cx+side*u*105*scale,y=baseY-side*u*38*scale+Math.sin(f*Math.PI)*side*18*scale+(Math.random()-.5)*7;
+   particles.push({x,y,ox:x,oy:y,sz:.45+Math.random(),phase:Math.random()*6.28,speed:.4+Math.random()*.8,color:`rgba(80,${165+Math.random()*70|0},${135+Math.random()*75|0},.72)`,green:true});
+  }
+ }
+}
+function draw(){
+ if(!paused)tick+=.016;
+ ctx.clearRect(0,0,w,h);
+ // subtle floating sparkles
+ for(let i=0;i<particles.length;i++){
+  const p=particles[i],drift=Math.sin(tick*p.speed+p.phase);
+  const x=p.ox+drift*(p.green?1.7:2.8),y=p.oy+Math.cos(tick*p.speed*.7+p.phase)*1.8;
+  ctx.beginPath();ctx.fillStyle=p.color;ctx.arc(x,y,p.sz,0,Math.PI*2);ctx.fill();
+ }
+ // tiny drifting stars
+ for(let i=0;i<45;i++){let x=(i*73+tick*7)%w,y=(i*131+Math.sin(tick+i)*20)%h;ctx.fillStyle='rgba(255,220,235,.35)';ctx.fillRect(x,y,1,1)}
+ requestAnimationFrame(draw);
+}
+const phrases={English:['I love you','Love has no language,'],Hindi:['मैं तुमसे प्यार करता हूँ','प्यार की कोई भाषा नहीं होती,'],Nepali:['म तिमीलाई माया गर्छु','मायाको कुनै भाषा हुँदैन,'],French:['Je t’aime','L’amour n’a pas de langue,'],Japanese:['愛してる','愛に言葉はいらない。']};
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-lang]').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ const p=phrases[b.dataset.lang];document.getElementById('phrase').textContent='“'+p[0]+'”';document.getElementById('terminalPhrase').textContent=p[0];
+ document.getElementById('quote').innerHTML=p[1]+'<br>yet every language knows how to express it.';
+}));
+document.getElementById('motion').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'▶':'Ⅱ';e.currentTarget.setAttribute('aria-label',paused?'Play animation':'Pause animation')});
+window.addEventListener('resize',resize);resize();draw();
+</script>
+</body>
+</html>
